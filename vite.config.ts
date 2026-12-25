@@ -9,9 +9,8 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets, app.js, and style.css into dist/ so root-relative
+      // and relative plain HTML/CSS/JS references resolve in production builds.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -25,9 +24,31 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          for (const file of ['app.js', 'style.css']) {
+            const srcFile = path.resolve(__dirname, file);
+            if (fs.existsSync(distDir) && fs.existsSync(srcFile)) {
+              fs.cpSync(srcFile, path.resolve(distDir, file), {force: true});
+            }
+          }
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          index: path.resolve(__dirname, 'index.html'),
+          shop: path.resolve(__dirname, 'shop.html'),
+          product: path.resolve(__dirname, 'product.html'),
+          offers: path.resolve(__dirname, 'offers.html'),
+          wishlist: path.resolve(__dirname, 'wishlist.html'),
+          cart: path.resolve(__dirname, 'cart.html'),
+          lookbook: path.resolve(__dirname, 'lookbook.html'),
+          about: path.resolve(__dirname, 'about.html'),
+          faq: path.resolve(__dirname, 'faq.html'),
+          contact: path.resolve(__dirname, 'contact.html'),
+        },
+      },
+    },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {
