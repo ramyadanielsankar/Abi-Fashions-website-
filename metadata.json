@@ -1,0 +1,6 @@
+{
+  "name": "Abi Fashions",
+  "description": "Vibrant Indian fashion boutique featuring sarees, kurtis, lehengas, and modern fusion wear with cart, wishlist, and WhatsApp ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,3808 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abi Fashions — Indian Silk Sarees, Kurtis, Lehengas &amp; Fusion Wear</title>
+  <meta name="description" content="Abi Fashions is a vibrant Indian fashion boutique offering handpicked Kanjivaram sarees, embroidered kurtis, festive lehengas, and Indo-western fusion wear with WhatsApp ordering." />
+  <meta property="og:title" content="Abi Fashions — Indian Fashion Boutique" />
+  <meta property="og:description" content="Vibrant Indian fashion boutique featuring sarees, kurtis, lehengas, and modern fusion wear with cart, wishlist, and WhatsApp ordering." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Playfair Display (Headings) & Poppins (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & COLOR PALETTE (Easy to customize)
+       ===================================================================== */
+    :root {
+      --bg-cream: #FFFDF9;
+      --surface: #FFFFFF;
+      --surface-warm: #F8F3EA;
+      --surface-rose: #FDF2F6;
+      --surface-teal: #EEF8F6;
+      --surface-gold: #FEF7E6;
+
+      --magenta: #D61F69;
+      --magenta-dark: #AE1654;
+      --teal: #0D9488;
+      --teal-dark: #0A7369;
+      --gold: #F59E0B;
+      --gold-dark: #B45309;
+      --coral: #FB7185;
+
+      --text: #1F2937;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --border: #E8E0D2;
+      --border-strong: #D6CBB8;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 10px rgba(31, 41, 55, 0.05);
+      --shadow-md: 0 10px 28px rgba(31, 41, 55, 0.08);
+      --shadow-lg: 0 20px 50px rgba(31, 41, 55, 0.14);
+
+      --container: 1240px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --header-h: 68px;
+    }
+
+    /* =====================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-cream);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-cream);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--magenta);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--text);
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       3. STICKY HEADER & NAVIGATION
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      height: var(--header-h);
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--magenta);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      position: relative;
+      padding-block: 6px;
+      transition: color 180ms var(--ease);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--magenta);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 200ms var(--ease);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--magenta);
+    }
+
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .icon-action {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 40px;
+      height: 40px;
+      padding-inline: 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    .icon-action:hover,
+    .icon-action.active {
+      background: var(--surface-rose);
+      color: var(--magenta);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding-inline: 5px;
+      border-radius: 999px;
+      background: var(--magenta);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count-badge.teal {
+      background: var(--teal);
+    }
+
+    .count-badge.empty {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      color: var(--text);
+    }
+
+    .menu-toggle:hover {
+      background: var(--surface-warm);
+    }
+
+    /* Mobile Collapsible Menu */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      z-index: 85;
+      background: rgba(31, 41, 55, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease);
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer-panel {
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 28px;
+      transform: translateY(-10px);
+      transition: transform 220ms var(--ease);
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-drawer.open .mobile-drawer-panel {
+      transform: translateY(0);
+    }
+
+    .mobile-nav-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link.active {
+      background: var(--surface-rose);
+      color: var(--magenta);
+    }
+
+    /* =====================================================================
+       4. BUTTONS & SHARED ELEMENTS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: transform 160ms var(--ease), background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--magenta);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--magenta-dark);
+      box-shadow: 0 6px 18px rgba(214, 31, 105, 0.24);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-dark);
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.24);
+    }
+
+    .btn-whatsapp {
+      background: #168A4A;
+      color: #FFFFFF;
+    }
+
+    .btn-whatsapp:hover {
+      background: #11703B;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--magenta);
+      color: var(--magenta);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    .section {
+      padding-block: 68px;
+    }
+
+    .section-tight {
+      padding-block: 44px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 58ch;
+      margin-top: 8px;
+    }
+
+    .text-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--magenta);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      padding-block: 4px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms var(--ease);
+    }
+
+    .text-link:hover {
+      border-bottom-color: var(--magenta);
+    }
+
+    /* Main view container with gentle entry fade */
+    #app-main {
+      flex: 1;
+      width: 100%;
+    }
+
+    .view-enter {
+      animation: viewFade 240ms var(--ease);
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       5. IMAGE WRAPPER & RESILIENT FALLBACK
+       ===================================================================== */
+    .img-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #F5E9EC 0%, #EFE5D6 55%, #E4F2F0 100%);
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 420ms var(--ease);
+    }
+
+    .img-frame.has-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--magenta-dark);
+      font-family: var(--font-display);
+      font-size: 18px;
+    }
+
+    .fallback-art {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 220px;
+    }
+
+    /* Subtle art-directed crop positions for secondary catalog SKUs */
+    .crop-top { object-position: center 12% !important; }
+    .crop-mid { object-position: center 42% !important; transform: scale(1.18); }
+    .crop-detail { object-position: center 58% !important; transform: scale(1.36); }
+    .crop-left { object-position: 28% 24% !important; transform: scale(1.12); }
+    .crop-right { object-position: 72% 24% !important; transform: scale(1.14); }
+    .product-card:hover .img-frame img.crop-mid { transform: scale(1.24); }
+    .product-card:hover .img-frame img.crop-detail { transform: scale(1.42); }
+    .product-card:hover .img-frame img.crop-left { transform: scale(1.18); }
+    .product-card:hover .img-frame img.crop-right { transform: scale(1.20); }
+
+    /* =====================================================================
+       6. HERO & HOME VIEW
+       ===================================================================== */
+    .hero-section {
+      padding-block: 36px 56px;
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 24px;
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--teal);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4.4vw, 3.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--magenta);
+      font-weight: 600;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-media {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 440px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-media img {
+      object-position: center 22%;
+    }
+
+    /* Category Quick Cards */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+    }
+
+    .category-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .category-card .img-frame {
+      aspect-ratio: 3 / 4;
+    }
+
+    .category-card:hover .img-frame img {
+      transform: scale(1.04);
+    }
+
+    .category-meta {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .category-meta h3 {
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .category-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Festive Promo Strip */
+    .promo-strip {
+      background: linear-gradient(110deg, var(--magenta) 0%, #B71858 55%, #0D9488 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .promo-strip h2 {
+      color: #FFFFFF;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      margin-bottom: 6px;
+    }
+
+    .promo-strip p {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 15px;
+      max-width: 54ch;
+    }
+
+    .coupon-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 253, 249, 0.16);
+      border: 1px dashed rgba(255, 253, 249, 0.65);
+      border-radius: var(--radius-sm);
+      padding: 8px 8px 8px 18px;
+    }
+
+    .coupon-code {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+    }
+
+    .btn-copy-light {
+      background: #FFFFFF;
+      color: var(--magenta-dark);
+      min-height: 38px;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 160ms var(--ease), transform 160ms var(--ease);
+    }
+
+    .btn-copy-light:hover {
+      background: var(--gold-soft);
+      color: var(--text);
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .testimonial-quote {
+      font-size: 15px;
+      line-height: 1.68;
+      color: var(--text);
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-author {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .testimonial-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       7. PRODUCT GRID & CARDS (Shared by Home, Shop, Offers, Wishlist)
+       ===================================================================== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .products-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-media-wrap {
+      position: relative;
+      display: block;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+    }
+
+    .product-card:hover .product-media-wrap img {
+      transform: scale(1.04);
+    }
+
+    .sale-flag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--magenta);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wish-float {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      transition: color 160ms var(--ease), transform 160ms var(--ease), background 160ms var(--ease);
+    }
+
+    .wish-float:hover {
+      transform: scale(1.08);
+      color: var(--magenta);
+    }
+
+    .wish-float.saved {
+      background: var(--magenta);
+      color: #FFFFFF;
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .product-kicker {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .product-title a:hover {
+      color: var(--magenta);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-now {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .price-old {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .price-save {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal-dark);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+    }
+
+    /* =====================================================================
+       8. SHOP FILTER TOOLBAR
+       ===================================================================== */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: minmax(220px, 1.3fr) auto minmax(180px, 0.9fr) minmax(170px, 0.8fr);
+      gap: 18px;
+      align-items: end;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 13px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--text);
+      transition: border-color 160ms var(--ease);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--magenta);
+      box-shadow: 0 0 0 3px rgba(214, 31, 105, 0.12);
+    }
+
+    .textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--surface-warm);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .cat-tab {
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: background 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .cat-tab:hover {
+      color: var(--text);
+    }
+
+    .cat-tab.active {
+      background: var(--surface);
+      color: var(--magenta);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .range-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .range-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--magenta);
+      cursor: pointer;
+    }
+
+    .results-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       9. PRODUCT DETAILS PAGE (PDP)
+       ===================================================================== */
+    .pdp-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .pdp-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pdp-main-img {
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
+    .pdp-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .pdp-thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease);
+    }
+
+    .pdp-thumb.active {
+      border-color: var(--magenta);
+    }
+
+    .pdp-info {
+      position: sticky;
+      top: calc(var(--header-h) + 24px);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--magenta);
+    }
+
+    .pdp-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .pdp-price {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdp-price .price-now {
+      font-size: 26px;
+      color: var(--magenta-dark);
+    }
+
+    .pdp-price .price-old {
+      font-size: 17px;
+    }
+
+    .pdp-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .size-group {
+      margin-bottom: 24px;
+    }
+
+    .size-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .size-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .size-btn {
+      min-width: 54px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 160ms var(--ease), background 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .size-btn:hover {
+      border-color: var(--magenta);
+    }
+
+    .size-btn.selected {
+      background: var(--magenta);
+      border-color: var(--magenta);
+      color: #FFFFFF;
+    }
+
+    .pdp-cta-stack {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pdp-wa-btn {
+      width: 100%;
+      margin-bottom: 28px;
+    }
+
+    .spec-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       10. OFFERS BANNER
+       ===================================================================== */
+    .offer-banner {
+      background: var(--surface-gold);
+      border: 1px solid #F3D99B;
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .offer-code-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1.5px dashed var(--magenta);
+      border-radius: var(--radius-sm);
+      padding: 8px 8px 8px 18px;
+    }
+
+    .offer-code-chip strong {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      color: var(--magenta);
+    }
+
+    /* =====================================================================
+       11. CART & CHECKOUT
+       ===================================================================== */
+    .cart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr) auto;
+      gap: 18px;
+      padding-block: 18px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .cart-item:first-child {
+      padding-top: 0;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cart-thumb {
+      width: 88px;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-warm);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .qty-btn:hover {
+      background: var(--surface-rose);
+      color: var(--magenta);
+    }
+
+    .qty-val {
+      min-width: 36px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .remove-link {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: inline-block;
+      text-decoration: underline;
+    }
+
+    .remove-link:hover {
+      color: var(--magenta);
+    }
+
+    .coupon-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .coupon-msg {
+      font-size: 12px;
+      margin-bottom: 16px;
+      min-height: 18px;
+    }
+
+    .coupon-msg.ok { color: var(--teal-dark); font-weight: 500; }
+    .coupon-msg.err { color: var(--magenta-dark); font-weight: 500; }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 8px;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border-strong);
+      font-size: 18px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--magenta-dark);
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
+    .order-confirm-box {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface-teal);
+      border: 1px solid #99DCD5;
+      font-size: 14px;
+    }
+
+    .order-confirm-box h4 {
+      font-size: 18px;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+
+    /* =====================================================================
+       12. LOOKBOOK MASONRY GALLERY & LIGHTBOX
+       ===================================================================== */
+    .masonry-grid {
+      column-count: 3;
+      column-gap: 24px;
+    }
+
+    .lookbook-item {
+      break-inside: avoid;
+      margin-bottom: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+    }
+
+    .lookbook-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lookbook-item.tall .img-frame { aspect-ratio: 2 / 3; }
+    .lookbook-item.mid .img-frame { aspect-ratio: 3 / 4; }
+    .lookbook-item.wide .img-frame { aspect-ratio: 4 / 3; }
+
+    .lookbook-caption {
+      padding: 14px 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lookbook-caption h3 {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .lookbook-tag {
+      font-size: 12px;
+      color: var(--teal-dark);
+      white-space: nowrap;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(17, 24, 39, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 200ms var(--ease);
+    }
+
+    .lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-card {
+      background: var(--bg-cream);
+      border-radius: var(--radius-md);
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .lightbox-img-wrap {
+      max-height: 82vh;
+      background: #1F2937;
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .lightbox-side {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      z-index: 2;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       13. ABOUT, FAQ, SIZE CHART & CONTACT
+       ===================================================================== */
+    .about-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .about-media {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .features-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .feature-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--magenta);
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Size Chart Table */
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      min-width: 560px;
+    }
+
+    .size-table th,
+    .size-table td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .size-table thead th {
+      background: var(--surface-warm);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .size-table tbody tr:nth-child(even) {
+      background: #FCF9F4;
+    }
+
+    .size-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Accordion FAQs */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .faq-trigger:hover {
+      background: var(--surface-warm);
+    }
+
+    .faq-icon {
+      color: var(--magenta);
+      font-size: 20px;
+      line-height: 1;
+      transition: transform 200ms var(--ease);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 22px 20px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .faq-item.open .faq-panel {
+      display: block;
+    }
+
+    /* Contact Split */
+    .contact-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-block h4 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .contact-block p,
+    .contact-block a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .contact-block a:hover {
+      color: var(--magenta);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 64px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 22px;
+      max-width: 44ch;
+      margin-inline: auto;
+    }
+
+    /* =====================================================================
+       14. FOOTER
+       ===================================================================== */
+    .site-footer {
+      background: #1F2937;
+      color: #F3F4F6;
+      padding-top: 56px;
+      padding-bottom: 28px;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(0, 1fr));
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .footer-desc {
+      font-size: 14px;
+      color: #D1D5DB;
+      max-width: 34ch;
+      line-height: 1.65;
+    }
+
+    .footer-heading {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FCD34D;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #E5E7EB;
+    }
+
+    .footer-links a:hover {
+      color: #FB7185;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 22px;
+      font-size: 13px;
+      color: #D1D5DB;
+    }
+
+    /* =====================================================================
+       15. TOAST NOTIFICATION
+       ===================================================================== */
+    .toast-region {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 250;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #1F2937;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(12px);
+      opacity: 0;
+      transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+      pointer-events: auto;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      background: #0F766E;
+    }
+
+    .toast.accent {
+      background: var(--magenta-dark);
+    }
+
+    /* =====================================================================
+       16. RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 1080px) {
+      .nav-links {
+        gap: 16px;
+      }
+      .products-grid,
+      .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .filter-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 880px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .mobile-drawer {
+        display: block;
+      }
+      .hero-split,
+      .pdp-layout,
+      .cart-layout,
+      .about-split,
+      .contact-split,
+      .lightbox-card {
+        grid-template-columns: 1fr;
+      }
+      .hero-media {
+        min-height: 320px;
+      }
+      .pdp-info {
+        position: static;
+      }
+      .testimonials-grid,
+      .features-3,
+      .products-grid.cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .masonry-grid {
+        column-count: 2;
+      }
+      .lightbox-img-wrap {
+        max-height: 50vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --header-h: 60px;
+      }
+      .container {
+        padding-inline: 16px;
+      }
+      .section {
+        padding-block: 48px;
+      }
+      .brand-name {
+        font-size: 19px;
+      }
+      .icon-label {
+        display: none;
+      }
+      .products-grid,
+      .category-grid,
+      .products-grid.cols-3,
+      .testimonials-grid,
+      .features-3,
+      .filter-bar,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .products-grid.compact-mobile {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .masonry-grid {
+        column-count: 1;
+      }
+      .promo-strip,
+      .offer-banner {
+        padding: 24px 20px;
+      }
+      .cart-item {
+        grid-template-columns: 72px minmax(0, 1fr);
+      }
+      .cart-item-price {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 8px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .toast-region {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+      }
+      .toast {
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       STICKY GLOBAL HEADER
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Abi Fashions Home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">Abi Fashions</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link" data-nav="home">Home</a>
+        <a href="#shop" class="nav-link" data-nav="shop">Shop</a>
+        <a href="#offers" class="nav-link" data-nav="offers">Offers</a>
+        <a href="#lookbook" class="nav-link" data-nav="lookbook">Lookbook</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#faq" class="nav-link" data-nav="faq">FAQ</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#wishlist" class="icon-action" data-nav="wishlist" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="count-badge teal empty" id="wishlist-badge">0</span>
+        </a>
+
+        <a href="#cart" class="icon-action" data-nav="cart" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="icon-label">Bag</span>
+          <span class="count-badge empty" id="cart-badge">0</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER MENU -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-nav-link" data-nav="home">Home</a>
+        <a href="#shop" class="mobile-nav-link" data-nav="shop">Shop</a>
+        <a href="#offers" class="mobile-nav-link" data-nav="offers">Offers &amp; Sale</a>
+        <a href="#lookbook" class="mobile-nav-link" data-nav="lookbook">Lookbook</a>
+        <a href="#wishlist" class="mobile-nav-link" data-nav="wishlist">Wishlist</a>
+        <a href="#cart" class="mobile-nav-link" data-nav="cart">Shopping Bag</a>
+        <a href="#about" class="mobile-nav-link" data-nav="about">About Us</a>
+        <a href="#faq" class="mobile-nav-link" data-nav="faq">Size Guide &amp; FAQ</a>
+        <a href="#contact" class="mobile-nav-link" data-nav="contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DYNAMIC ROUTE VIEW CONTAINER
+       ===================================================================== -->
+  <main id="app-main" tabindex="-1"></main>
+
+  <!-- =====================================================================
+       GLOBAL FOOTER (Links to all 10 pages)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="footer-brand">Abi Fashions</a>
+          <p class="footer-desc">
+            Handpicked Indian silk sarees, embroidered kurtis, festive lehengas, and modern fusion silhouettes tailored for graceful celebrations across India.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Boutique</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop Collections</a></li>
+            <li><a href="#product?id=abi-01">Featured Product</a></li>
+            <li><a href="#offers">Offers &amp; Festive Sale</a></li>
+            <li><a href="#lookbook">Lookbook Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Customer Care</h3>
+          <ul class="footer-links">
+            <li><a href="#wishlist">Wishlist</a></li>
+            <li><a href="#cart">Cart &amp; Checkout</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#faq">Size Guide &amp; FAQs</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Visit &amp; Order</h3>
+          <ul class="footer-links">
+            <li>24 Pondy Bazaar Main Rd, T. Nagar, Chennai</li>
+            <li>Mon – Sun: 10:30 AM – 8:30 PM</li>
+            <li><a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer">WhatsApp: +91 99999 99999</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram: @abifashions.boutique</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Abi Fashions. All rights reserved.</p>
+        <p>Handpicked Fabrics · Custom Fitting · Pan-India Delivery</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL (Lookbook & Product Zoom) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <div class="lightbox-card">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close Preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <div class="lightbox-side">
+        <div>
+          <p class="section-kicker" id="lightbox-cat"></p>
+          <h3 id="lightbox-title" style="font-size: 24px; margin-bottom: 10px;"></h3>
+          <p id="lightbox-desc" style="font-size: 14px; color: var(--text-secondary); line-height: 1.65;"></p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a id="lightbox-shop-link" href="#shop" class="btn btn-primary">Shop This Look</a>
+          <div class="lightbox-nav" id="lightbox-nav">
+            <button class="btn btn-outline btn-sm" id="lightbox-prev" style="flex:1;">Previous</button>
+            <button class="btn btn-outline btn-sm" id="lightbox-next" style="flex:1;">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT (Vanilla JavaScript — Hash Router + State)
+       ===================================================================== -->
+  <script>
+    /* =====================================================================
+       EDITABLE STORE CONFIGURATION
+       Replace WHATSAPP_NUMBER, coupons, image URLs, and store info here.
+       ===================================================================== */
+    const STORE_CONFIG = {
+      name: 'Abi Fashions',
+      // 👉 Replace with your real WhatsApp business number (country code + number, digits only)
+      whatsappNumber: '919999999999',
+      displayPhone: '+91 99999 99999',
+      email: 'hello@abifashions.in',
+      instagramHandle: '@abifashions.boutique',
+      instagramUrl: 'https://instagram.com',
+      address: '24 Pondy Bazaar Main Rd, T. Nagar, Chennai, Tamil Nadu 600017',
+      hours: 'Monday – Sunday: 10:30 AM – 8:30 PM IST',
+      freeShippingThreshold: 2999,
+      shippingFee: 149
+    };
+
+    /* =====================================================================
+       EDITABLE COUPON CODES
+       Add or edit percentage discount coupons here.
+       ===================================================================== */
+    const COUPONS = {
+      ABI10: { percent: 10, label: '10% Festive Off on your order' }
+    };
+
+    /* =====================================================================
+       EDITABLE BOUTIQUE IMAGES
+       Tip: Replace any URL below with your own boutique photos or Pexels/Unsplash URLs.
+       ===================================================================== */
+    const IMAGES = {
+      hero: '/src/assets/images/hero_abi_banner_1798214139724.jpg',
+      sareeMagenta: '/src/assets/images/saree_magenta_silk_1798214139034.jpg',
+      kurtiTeal: '/src/assets/images/kurti_royal_teal_1798214138917.jpg',
+      lehengaGold: '/src/assets/images/lehenga_marigold_gold_1798214140252.jpg',
+      westernCoral: '/src/assets/images/western_coral_fusion_1798214141068.jpg',
+      sareeTeal: '/src/assets/images/saree_teal_banarasi_1798214140353.jpg'
+    };
+
+    /* =====================================================================
+       EDITABLE PRODUCT CATALOG (12 curated items across 4 categories)
+       Set originalPrice higher than price to display item on the Offers page.
+       ===================================================================== */
+    const PRODUCTS = [
+      {
+        id: 'abi-01',
+        name: 'Kanjivaram Rani Silk Saree',
+        category: 'Sarees',
+        price: 6850,
+        originalPrice: 8900,
+        fabric: 'Pure Mulberry Silk with Zari',
+        care: 'Dry clean only. Store folded in muslin cloth.',
+        occasion: 'Weddings & Temple Festivals',
+        sizes: ['Free Size (6.3m)'],
+        img: IMAGES.sareeMagenta,
+        crop: 'crop-top',
+        isNew: true,
+        addedRank: 12,
+        description: 'A luminous rich magenta Kanjivaram weave finished with antique marigold gold temple borders and matching unstitched brocade blouse piece.'
+      },
+      {
+        id: 'abi-02',
+        name: 'Peacock Teal Banarasi Saree',
+        category: 'Sarees',
+        price: 5490,
+        originalPrice: 7200,
+        fabric: 'Banarasi Brocade Silk',
+        care: 'Dry clean only. Air in shade after wear.',
+        occasion: 'Receptions & Festive Evenings',
+        sizes: ['Free Size (6.3m)'],
+        img: IMAGES.sareeTeal,
+        crop: 'crop-top',
+        isNew: true,
+        addedRank: 11,
+        description: 'Deep jewel-toned teal Banarasi silk adorned with fine floral kadwa motifs and an intricately woven antique gold pallu.'
+      },
+      {
+        id: 'abi-03',
+        name: 'Royal Teal Chanderi Anarkali',
+        category: 'Kurtis',
+        price: 3290,
+        originalPrice: 4100,
+        fabric: 'Chanderi Silk with Organza Dupatta',
+        care: 'Gentle dry clean recommended. Steam iron inside out.',
+        occasion: 'Sangeet, Pooja & Family Gatherings',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        img: IMAGES.kurtiTeal,
+        crop: 'crop-top',
+        isNew: true,
+        addedRank: 10,
+        description: 'Floor-grazing royal teal Anarkali kurti detailed with gold resham embroidery on the yoke, paired with churidar bottoms and a scalloped organza dupatta.'
+      },
+      {
+        id: 'abi-04',
+        name: 'Marigold Mirror Work Lehenga',
+        category: 'Lehengas',
+        price: 11900,
+        originalPrice: 14500,
+        fabric: 'Raw Silk & Embroidered Net Dupatta',
+        care: 'Professional dry clean only. Wrap embellished panels in tissue.',
+        occasion: 'Haldi, Mehendi & Bridal Festive',
+        sizes: ['S', 'M', 'L', 'XL'],
+        img: IMAGES.lehengaGold,
+        crop: 'crop-top',
+        isNew: true,
+        addedRank: 9,
+        description: 'Radiant marigold gold lehenga choli paired with a coral rose mirror-embroidered blouse and a breezy golden dupatta made to twirl effortlessly.'
+      },
+      {
+        id: 'abi-05',
+        name: 'Coral Draped Silk Co-Ord Set',
+        category: 'Western Wear',
+        price: 2890,
+        originalPrice: null,
+        fabric: 'Soft Habotai Silk Blend',
+        care: 'Hand wash cold or gentle dry clean.',
+        occasion: 'Brunch, Cocktails & Resort Evenings',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        img: IMAGES.westernCoral,
+        crop: 'crop-top',
+        isNew: false,
+        addedRank: 8,
+        description: 'Contemporary Indo-western asymmetric wrap tunic featuring hand-tacked neckline trims paired with fluid wide-leg palazzo trousers.'
+      },
+      {
+        id: 'abi-06',
+        name: 'Zari Pallu Festive Silk Saree',
+        category: 'Sarees',
+        price: 4950,
+        originalPrice: null,
+        fabric: 'Soft Kanchipuram Silk Blend',
+        care: 'Dry clean recommended. Avoid direct perfume on zari.',
+        occasion: 'Festive Dinners & Celebrations',
+        sizes: ['Free Size (6.3m)'],
+        img: IMAGES.sareeMagenta,
+        crop: 'crop-mid',
+        isNew: false,
+        addedRank: 7,
+        description: 'Lightweight festive drape woven in deep magenta tones with classic paisley pallu craftsmanship and crisp pleat retention.'
+      },
+      {
+        id: 'abi-07',
+        name: 'Emerald Zardozi Festive Kurti',
+        category: 'Kurtis',
+        price: 2450,
+        originalPrice: 3150,
+        fabric: 'Breathable Silk Cotton',
+        care: 'Cold gentle hand wash separately.',
+        occasion: 'Office Festivities & Day Functions',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        img: IMAGES.kurtiTeal,
+        crop: 'crop-mid',
+        isNew: false,
+        addedRank: 6,
+        description: 'Structured straight-cut kurti highlighting intricate neck embroidery inspired by heritage zardozi craft for all-day elegance.'
+      },
+      {
+        id: 'abi-08',
+        name: 'Sunset Coral Border Lehenga',
+        category: 'Lehengas',
+        price: 9450,
+        originalPrice: 12000,
+        fabric: 'Art Silk with Sequin Border',
+        care: 'Dry clean only. Hang skirt with padded clips.',
+        occasion: 'Engagement & Diwali Nights',
+        sizes: ['S', 'M', 'L', 'XL'],
+        img: IMAGES.lehengaGold,
+        crop: 'crop-detail',
+        isNew: false,
+        addedRank: 5,
+        description: 'A luminous tiered skirt blending warm marigold silk with coral rose embroidered hem motifs and shimmering gold zari trims.'
+      },
+      {
+        id: 'abi-09',
+        name: 'Rose Asymmetrical Cape Tunic',
+        category: 'Western Wear',
+        price: 2190,
+        originalPrice: 2850,
+        fabric: 'Modal Satin & Viscose',
+        care: 'Gentle machine wash cold inside a laundry bag.',
+        occasion: 'Smart Casual & Travel Wear',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        img: IMAGES.westernCoral,
+        crop: 'crop-mid',
+        isNew: false,
+        addedRank: 4,
+        description: 'Relaxed boutique silhouette with soft pleated draping across the waist and minimal gold-beaded cuff detailing.'
+      },
+      {
+        id: 'abi-10',
+        name: 'Mayura Floral Brocade Saree',
+        category: 'Sarees',
+        price: 6200,
+        originalPrice: null,
+        fabric: 'Handloom Silk Brocade',
+        care: 'Dry clean only. Refold every few months.',
+        occasion: 'Weddings & Cultural Ceremonies',
+        sizes: ['Free Size (6.3m)'],
+        img: IMAGES.sareeTeal,
+        crop: 'crop-detail',
+        isNew: false,
+        addedRank: 3,
+        description: 'Timeless peacock-blue brocade woven with fine golden vines across the body and finished with a broad heritage temple border.'
+      },
+      {
+        id: 'abi-11',
+        name: 'Mehendi Gold Dupatta Suit Set',
+        category: 'Kurtis',
+        price: 3650,
+        originalPrice: null,
+        fabric: 'Chanderi Cotton Silk',
+        care: 'Dry clean first wash, gentle cold wash thereafter.',
+        occasion: 'Mehendi & Festive Brunches',
+        sizes: ['S', 'M', 'L', 'XL'],
+        img: IMAGES.hero,
+        crop: 'crop-left',
+        isNew: false,
+        addedRank: 2,
+        description: 'Celebration-ready ethnic three-piece inspired by courtyard marigold tones and rich woven borders for effortless seasonal style.'
+      },
+      {
+        id: 'abi-12',
+        name: 'Blush Silk Evening Palazzo Set',
+        category: 'Western Wear',
+        price: 3150,
+        originalPrice: null,
+        fabric: 'Crepe Silk Blend',
+        care: 'Dry clean recommended for lasting lustre.',
+        occasion: 'Cocktail Parties & Anniversaries',
+        sizes: ['S', 'M', 'L', 'XL'],
+        img: IMAGES.westernCoral,
+        crop: 'crop-right',
+        isNew: false,
+        addedRank: 1,
+        description: 'Tailored blush coral co-ord crafted with fluid wide trousers and a sleek draped bodice that transitions from day to dinner.'
+      }
+    ];
+
+    const LOOKBOOK_ITEMS = [
+      { id: 'lb-1', title: 'Courtyard Silk Edit', category: 'Sarees', productId: 'abi-01', img: IMAGES.hero, shape: 'wide', note: 'Magenta zari Kanjivaram styled for sunlit temple weddings and festive mornings.' },
+      { id: 'lb-2', title: 'Antique Gold Weave', category: 'Sarees', productId: 'abi-01', img: IMAGES.sareeMagenta, shape: 'tall', note: 'Classic mulberry silk pallu paired with heirloom temple jewellery.' },
+      { id: 'lb-3', title: 'Royal Teal Grace', category: 'Kurtis', productId: 'abi-03', img: IMAGES.kurtiTeal, shape: 'mid', note: 'Hand-embroidered Chanderi Anarkali balanced with airy organza drape.' },
+      { id: 'lb-4', title: 'Marigold Twirl', category: 'Lehengas', productId: 'abi-04', img: IMAGES.lehengaGold, shape: 'tall', note: 'Sunlit mirror-work lehenga created for haldi, sangeet, and Diwali nights.' },
+      { id: 'lb-5', title: 'Peacock Brocade', category: 'Sarees', productId: 'abi-02', img: IMAGES.sareeTeal, shape: 'mid', note: 'Peacock teal Banarasi silk woven with luminous floral gold motifs.' },
+      { id: 'lb-6', title: 'Modern Coral Flow', category: 'Western Wear', productId: 'abi-05', img: IMAGES.westernCoral, shape: 'mid', note: 'Asymmetric draped silk co-ord built for contemporary festive evenings.' }
+    ];
+
+    const TESTIMONIALS = [
+      {
+        quote: 'The Kanjivaram Rani saree arrived neatly folded in a muslin wrap within three days. The gold border sheen looks even richer in daylight than on screen.',
+        name: 'Meenakshi Sundaram',
+        location: 'Coimbatore',
+        item: 'Kanjivaram Rani Silk Saree'
+      },
+      {
+        quote: 'Ordered the Royal Teal Anarkali through WhatsApp for my sister’s sangeet. Abi Fashions helped confirm my shoulder measurement and the fit needed zero alterations.',
+        name: 'Priya Nair',
+        location: 'Kochi',
+        item: 'Royal Teal Chanderi Anarkali'
+      },
+      {
+        quote: 'Vibrant festive colours without feeling heavy. The coral draped co-ord set became my go-to outfit for two family dinners back-to-back.',
+        name: 'Ananya Reddy',
+        location: 'Hyderabad',
+        item: 'Coral Draped Silk Co-Ord Set'
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: 'How do I place an order on Abi Fashions?',
+        a: 'Add your preferred outfits and sizes to the Shopping Bag, apply any coupon code such as ABI10, enter your delivery address, and tap "Order via WhatsApp". Your itemized order opens directly in WhatsApp so our boutique team can confirm availability and share a UPI or Cash on Delivery link.'
+      },
+      {
+        q: 'What are the shipping timelines and charges across India?',
+        a: 'Orders over ₹2,999 qualify for free pan-India shipping. Orders below ₹2,999 carry a flat ₹149 shipping fee. Ready-to-ship pieces dispatch within 24–48 hours and arrive in 3–6 business days depending on your city.'
+      },
+      {
+        q: 'Do you offer custom blouse stitching or fitting adjustments?',
+        a: 'Yes! Mention your bust, waist, and sleeve preference in the WhatsApp message when confirming any saree or lehenga order. Custom tailoring typically adds 3–4 working days before dispatch.'
+      },
+      {
+        q: 'What is your exchange and return policy?',
+        a: 'Unworn items with original tags attached are eligible for size exchange or store credit within 7 days of delivery. Please share a quick unboxing video over WhatsApp within 24 hours if a parcel arrives damaged in transit.'
+      },
+      {
+        q: 'How should I wash and store silk sarees and embroidered outfits?',
+        a: 'We recommend professional dry cleaning for all Kanjivaram, Banarasi, Chanderi, and mirror-work ensembles. Air garments in indirect shade after wear, wrap them in soft muslin cloth, and avoid spraying perfume directly onto zari borders.'
+      }
+    ];
+
+    const SIZE_CHART = [
+      { size: 'S', bust: '34"', waist: '28"', hip: '36"', shoulder: '14"', length: '44"' },
+      { size: 'M', bust: '36"', waist: '30"', hip: '38"', shoulder: '14.5"', length: '45"' },
+      { size: 'L', bust: '38"', waist: '32"', hip: '40"', shoulder: '15"', length: '45"' },
+      { size: 'XL', bust: '40"', waist: '34"', hip: '42"', shoulder: '15.5"', length: '46"' },
+      { size: 'XXL', bust: '42"', waist: '36"', hip: '44"', shoulder: '16"', length: '46"' }
+    ];
+
+    /* =====================================================================
+       STATE & LOCALSTORAGE PERSISTENCE
+       ===================================================================== */
+    const STORAGE_KEYS = {
+      cart: 'abi_fashions_cart_v1',
+      wishlist: 'abi_fashions_wishlist_v1',
+      coupon: 'abi_fashions_coupon_v1'
+    };
+
+    const state = {
+      cart: loadJSON(STORAGE_KEYS.cart, []),
+      wishlist: loadJSON(STORAGE_KEYS.wishlist, []),
+      coupon: localStorage.getItem(STORAGE_KEYS.coupon) || '',
+      shop: {
+        search: '',
+        category: 'All',
+        maxPrice: 15000,
+        sort: 'newest'
+      },
+      lookbookCat: 'All',
+      selectedSizes: {},
+      lightboxList: [],
+      lightboxIndex: 0,
+      checkoutDraft: { name: '', phone: '', pin: '', city: '', addr: '' },
+      lastOrder: null,
+      contactSent: false
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
+        localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(state.wishlist));
+        if (state.coupon) {
+          localStorage.setItem(STORAGE_KEYS.coupon, state.coupon);
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.coupon);
+        }
+      } catch {
+        /* ignore storage quota issues */
+      }
+      updateHeaderBadges();
+    }
+
+    /* =====================================================================
+       HELPERS & FORMATTING
+       ===================================================================== */
+    const formatINR = (num) => '₹' + Math.round(num).toLocaleString('en-IN');
+
+    const getProduct = (id) => PRODUCTS.find((p) => p.id === id) || PRODUCTS[0];
+
+    const discountPercent = (p) =>
+      p.originalPrice && p.originalPrice > p.price
+        ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
+        : 0;
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildWhatsAppUrl(text) {
+      return `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    function imgTag(src, alt, crop = 'crop-top', loading = 'lazy') {
+      return `<img src="${escapeHTML(src)}" alt="${escapeHTML(alt)}" data-fallback-title="${escapeHTML(alt)}" class="${escapeHTML(crop)}" loading="${loading}" referrerpolicy="no-referrer" onerror="window.abiHandleImgError(this)" />`;
+    }
+
+    window.abiHandleImgError = function (el) {
+      const parent = el.parentElement;
+      if (!parent) return;
+      const title = el.getAttribute('data-fallback-title') || 'Abi Fashions';
+      parent.classList.add('has-fallback');
+      el.remove();
+      parent.innerHTML = `<div class="fallback-art">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path></svg>
+        <span>${escapeHTML(title)}</span>
+      </div>`;
+    };
+
+    function showToast(message, variant = 'default') {
+      const region = document.getElementById('toast-region');
+      const el = document.createElement('div');
+      el.className = `toast ${variant}`;
+      el.textContent = message;
+      region.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('show'));
+      setTimeout(() => {
+        el.classList.remove('show');
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); } catch {}
+      temp.remove();
+      showToast(successMsg, 'success');
+    }
+
+    function updateHeaderBadges() {
+      const cartQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const wishQty = state.wishlist.length;
+      const cBadge = document.getElementById('cart-badge');
+      const wBadge = document.getElementById('wishlist-badge');
+
+      cBadge.textContent = String(cartQty);
+      cBadge.classList.toggle('empty', cartQty === 0);
+
+      wBadge.textContent = String(wishQty);
+      wBadge.classList.toggle('empty', wishQty === 0);
+    }
+
+    /* =====================================================================
+       CART & WISHLIST ACTIONS
+       ===================================================================== */
+    function addToCart(productId, chosenSize = null, qty = 1) {
+      const p = getProduct(productId);
+      const size = chosenSize || state.selectedSizes[productId] || p.sizes[0];
+      const existing = state.cart.find((i) => i.id === p.id && i.size === size);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ id: p.id, size, qty });
+      }
+      saveState();
+      showToast(`Added "${p.name}" (${size}) to your bag.`, 'success');
+    }
+
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      const p = getProduct(productId);
+      if (idx >= 0) {
+        state.wishlist.splice(idx, 1);
+        showToast(`Removed "${p.name}" from wishlist.`);
+      } else {
+        state.wishlist.push(productId);
+        showToast(`Saved "${p.name}" to wishlist.`, 'accent');
+      }
+      saveState();
+    }
+
+    function calcCartTotals() {
+      const subtotal = state.cart.reduce((sum, item) => {
+        const p = getProduct(item.id);
+        return sum + p.price * item.qty;
+      }, 0);
+      const couponObj = COUPONS[state.coupon] || null;
+      const discount = couponObj ? Math.round((subtotal * couponObj.percent) / 100) : 0;
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const shipping = subtotal === 0 || afterDiscount >= STORE_CONFIG.freeShippingThreshold ? 0 : STORE_CONFIG.shippingFee;
+      const total = afterDiscount + shipping;
+      return { subtotal, discount, couponObj, shipping, total };
+    }
+
+    /* =====================================================================
+       SHARED UI COMPONENT TEMPLATES
+       ===================================================================== */
+    function renderProductCard(product, opts = {}) {
+      const saved = state.wishlist.includes(product.id);
+      const off = discountPercent(product);
+      const isWishlistView = Boolean(opts.wishlistView);
+
+      return `
+        <article class="product-card">
+          <div class="product-media-wrap img-frame">
+            <a href="#product?id=${product.id}" style="display:block; width:100%; height:100%;">
+              ${imgTag(product.img, product.name, product.crop)}
+            </a>
+            ${off > 0 ? `<span class="sale-flag">${off}% Off</span>` : ''}
+            <button
+              class="wish-float ${saved ? 'saved' : ''}"
+              data-action="toggle-wish"
+              data-id="${product.id}"
+              aria-label="${saved ? 'Remove from wishlist' : 'Add to wishlist'}"
+              title="${saved ? 'Saved in wishlist' : 'Save to wishlist'}"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-kicker">${escapeHTML(product.category)} · ${product.isNew ? 'New Arrival' : escapeHTML(product.fabric.split(' ')[0])}</div>
+            <h3 class="product-title"><a href="#product?id=${product.id}">${escapeHTML(product.name)}</a></h3>
+            <div class="price-row">
+              <span class="price-now">${formatINR(product.price)}</span>
+              ${product.originalPrice ? `<span class="price-old">${formatINR(product.originalPrice)}</span>` : ''}
+            </div>
+            <div class="card-actions">
+              ${isWishlistView
+                ? `<button class="btn btn-primary btn-sm" data-action="move-to-cart" data-id="${product.id}">Move to Cart</button>
+                   <button class="btn btn-outline btn-sm" data-action="remove-wish" data-id="${product.id}" style="flex:0 0 auto;">Remove</button>`
+                : `<button class="btn btn-outline btn-sm" data-action="quick-add" data-id="${product.id}">Add to Bag</button>`
+              }
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 1: HOME (#home)
+       ===================================================================== */
+    function renderHome() {
+      const newArrivals = PRODUCTS.filter((p) => p.isNew).slice(0, 4);
+      const cats = [
+        { name: 'Sarees', img: IMAGES.sareeMagenta, count: PRODUCTS.filter((p) => p.category === 'Sarees').length },
+        { name: 'Kurtis', img: IMAGES.kurtiTeal, count: PRODUCTS.filter((p) => p.category === 'Kurtis').length },
+        { name: 'Lehengas', img: IMAGES.lehengaGold, count: PRODUCTS.filter((p) => p.category === 'Lehengas').length },
+        { name: 'Western Wear', img: IMAGES.westernCoral, count: PRODUCTS.filter((p) => p.category === 'Western Wear').length }
+      ];
+
+      return `
+        <section class="hero-section">
+          <div class="container">
+            <div class="hero-split">
+              <div class="hero-copy">
+                <p class="hero-eyebrow">Festive &amp; Wedding Edit 2026</p>
+                <h1 class="hero-title">Drapes of Heritage, <em>Made for Today</em></h1>
+                <p class="hero-lead">
+                  Discover handpicked Kanjivaram silk sarees, royal teal Anarkali kurtis, radiant marigold lehengas, and effortless Indo-western wear curated at Abi Fashions.
+                </p>
+                <div class="hero-cta-row">
+                  <a href="#shop" class="btn btn-primary">Explore Collections</a>
+                  <a href="#offers" class="btn btn-outline">View Festive Offers</a>
+                </div>
+                <div class="hero-notes">
+                  <span>Handpicked Silks</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Custom Fitting</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Free Shipping Above ₹2,999</span>
+                </div>
+              </div>
+              <div class="hero-media img-frame">
+                ${imgTag(IMAGES.hero, 'Model draped in rich magenta and gold Kanjivaram silk saree in a sunlit sandstone courtyard', 'crop-top', 'eager')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Shop by Category</p>
+                <h2 class="section-title">Signature Boutique Edits</h2>
+              </div>
+              <a href="#shop" class="text-link">Browse all 12 styles →</a>
+            </div>
+            <div class="category-grid">
+              ${cats.map((c) => `
+                <a href="#shop" class="category-card" data-action="filter-cat" data-cat="${escapeHTML(c.name)}">
+                  <div class="img-frame">${imgTag(c.img, c.name + ' collection')}</div>
+                  <div class="category-meta">
+                    <h3>${escapeHTML(c.name)}</h3>
+                    <span class="category-count tabular">${c.count} items</span>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Fresh from the Loom</p>
+                <h2 class="section-title">New Arrivals</h2>
+              </div>
+              <a href="#shop" class="text-link">View full catalog →</a>
+            </div>
+            <div class="products-grid">
+              ${newArrivals.map((p) => renderProductCard(p)).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section-tight">
+          <div class="container">
+            <div class="promo-strip">
+              <div>
+                <h2>Festive Season Offer — Flat 10% Off</h2>
+                <p>Celebrate in silk and zari. Use code <strong>ABI10</strong> at checkout on sarees, kurtis, lehengas, and co-ord sets.</p>
+              </div>
+              <div class="coupon-box">
+                <span class="coupon-code">ABI10</span>
+                <button class="btn-copy-light" data-action="copy-coupon" data-code="ABI10">Copy Code</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Customer Notes</p>
+                <h2 class="section-title">Loved Across India</h2>
+              </div>
+            </div>
+            <div class="testimonials-grid">
+              ${TESTIMONIALS.map((t) => `
+                <article class="testimonial-card">
+                  <div>
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="testimonial-quote">"${escapeHTML(t.quote)}"</p>
+                  </div>
+                  <div>
+                    <div class="testimonial-author">${escapeHTML(t.name)}</div>
+                    <div class="testimonial-meta">${escapeHTML(t.location)} · Verified buyer: ${escapeHTML(t.item)}</div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 2: SHOP / COLLECTIONS (#shop)
+       ===================================================================== */
+    function getFilteredProducts() {
+      const q = state.shop.search.trim().toLowerCase();
+      let list = PRODUCTS.filter((p) => {
+        if (state.shop.category !== 'All' && p.category !== state.shop.category) return false;
+        if (p.price > state.shop.maxPrice) return false;
+        if (q) {
+          const hay = `${p.name} ${p.category} ${p.fabric} ${p.occasion} ${p.description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (state.shop.sort === 'low') list.sort((a, b) => a.price - b.price);
+      else if (state.shop.sort === 'high') list.sort((a, b) => b.price - a.price);
+      else list.sort((a, b) => b.addedRank - a.addedRank);
+      return list;
+    }
+
+    function renderShop() {
+      const categories = ['All', 'Sarees', 'Kurtis', 'Lehengas', 'Western Wear'];
+      const filtered = getFilteredProducts();
+
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Full Catalog</p>
+                <h1 class="section-title">Shop Collections</h1>
+                <p class="section-subtitle">Explore all 12 curated garments from Abi Fashions. Filter by category, fabric keyword, or budget.</p>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div>
+                <label class="field-label" for="shop-search">Search outfits or fabrics</label>
+                <input id="shop-search" class="input" type="search" placeholder="Search Kanjivaram, teal, lehenga..." value="${escapeHTML(state.shop.search)}" />
+              </div>
+
+              <div>
+                <span class="field-label">Category</span>
+                <div class="cat-tabs" role="tablist" aria-label="Filter by category">
+                  ${categories.map((cat) => `
+                    <button class="cat-tab ${state.shop.category === cat ? 'active' : ''}" data-action="shop-cat" data-cat="${escapeHTML(cat)}" role="tab" aria-selected="${state.shop.category === cat}">
+                      ${escapeHTML(cat)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="range-wrap">
+                <label class="field-label tabular" for="shop-price">Max Price: <strong>${formatINR(state.shop.maxPrice)}</strong></label>
+                <input id="shop-price" type="range" min="1500" max="15000" step="250" value="${state.shop.maxPrice}" />
+              </div>
+
+              <div>
+                <label class="field-label" for="shop-sort">Sort By</label>
+                <select id="shop-sort" class="select">
+                  <option value="newest" ${state.shop.sort === 'newest' ? 'selected' : ''}>Newest First</option>
+                  <option value="low" ${state.shop.sort === 'low' ? 'selected' : ''}>Price: Low to High</option>
+                  <option value="high" ${state.shop.sort === 'high' ? 'selected' : ''}>Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="results-strip">
+              <span class="tabular" id="shop-count">Showing ${filtered.length} of ${PRODUCTS.length} items</span>
+              ${(state.shop.search || state.shop.category !== 'All' || state.shop.maxPrice < 15000)
+                ? `<button class="text-link" data-action="reset-filters">Reset Filters</button>`
+                : `<span>Prices inclusive of applicable taxes</span>`
+              }
+            </div>
+
+            <div id="shop-results">
+              ${filtered.length > 0
+                ? `<div class="products-grid">${filtered.map((p) => renderProductCard(p)).join('')}</div>`
+                : `<div class="empty-state">
+                     <h3>No matching outfits found</h3>
+                     <p>Try clearing your search term or raising the maximum price range to explore more styles.</p>
+                     <button class="btn btn-primary" data-action="reset-filters">Show All Products</button>
+                   </div>`
+              }
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 3: PRODUCT DETAILS (#product?id=...)
+       ===================================================================== */
+    function renderProductDetail(productId) {
+      const p = getProduct(productId);
+      const selectedSize = state.selectedSizes[p.id] || p.sizes[0];
+      const saved = state.wishlist.includes(p.id);
+      const off = discountPercent(p);
+      const related = PRODUCTS.filter((x) => x.id !== p.id && x.category === p.category).concat(
+        PRODUCTS.filter((x) => x.id !== p.id && x.category !== p.category)
+      ).slice(0, 4);
+
+      const waText = `Hello Abi Fashions! I would like to buy:\n• ${p.name}\n• Size: ${selectedSize}\n• Price: ${formatINR(p.price)}\nPlease confirm availability and delivery details.`;
+
+      const thumbCrops = [p.crop || 'crop-top', 'crop-mid', 'crop-detail'];
+
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="#home">Home</a>
+              <span>/</span>
+              <a href="#shop" data-action="filter-cat" data-cat="${escapeHTML(p.category)}">${escapeHTML(p.category)}</a>
+              <span>/</span>
+              <span style="color:var(--text);">${escapeHTML(p.name)}</span>
+            </nav>
+
+            <div class="pdp-layout">
+              <div class="pdp-gallery">
+                <div class="pdp-main-img img-frame" id="pdp-main-trigger" data-action="zoom-pdp" data-id="${p.id}">
+                  ${imgTag(p.img, p.name, thumbCrops[0], 'eager')}
+                  ${off > 0 ? `<span class="sale-flag">${off}% Off</span>` : ''}
+                </div>
+                <div class="pdp-thumbs">
+                  ${thumbCrops.map((crop, idx) => `
+                    <button class="pdp-thumb img-frame ${idx === 0 ? 'active' : ''}" data-action="pdp-thumb" data-crop="${crop}" aria-label="View angle ${idx + 1}">
+                      ${imgTag(p.img, `${p.name} view ${idx + 1}`, crop)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="pdp-info">
+                <p class="section-kicker">${escapeHTML(p.category)}${p.isNew ? ' · New Arrival' : ''}</p>
+                <h1 class="pdp-title">${escapeHTML(p.name)}</h1>
+
+                <div class="pdp-price">
+                  <span class="price-now">${formatINR(p.price)}</span>
+                  ${p.originalPrice ? `<span class="price-old">${formatINR(p.originalPrice)}</span>` : ''}
+                  ${off > 0 ? `<span class="price-save">Save ${formatINR(p.originalPrice - p.price)} (${off}% off)</span>` : ''}
+                </div>
+
+                <p class="pdp-desc">${escapeHTML(p.description)}</p>
+
+                <div class="size-group">
+                  <div class="size-group-head">
+                    <span>Select Size: <strong>${escapeHTML(selectedSize)}</strong></span>
+                    <a href="#faq" class="text-link">Size Guide</a>
+                  </div>
+                  <div class="size-options">
+                    ${p.sizes.map((sz) => `
+                      <button class="size-btn ${selectedSize === sz ? 'selected' : ''}" data-action="pick-size" data-id="${p.id}" data-size="${escapeHTML(sz)}">
+                        ${escapeHTML(sz)}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="pdp-cta-stack">
+                  <button class="btn btn-primary" data-action="pdp-add" data-id="${p.id}">Add to Bag</button>
+                  <button class="btn btn-outline" data-action="toggle-wish" data-id="${p.id}" aria-label="Toggle Wishlist">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    ${saved ? 'Saved' : 'Wishlist'}
+                  </button>
+                </div>
+
+                <a href="${buildWhatsAppUrl(waText)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp pdp-wa-btn">
+                  Buy Directly on WhatsApp
+                </a>
+
+                <div class="spec-list">
+                  <div class="spec-row">
+                    <span class="spec-label">Fabric</span>
+                    <span>${escapeHTML(p.fabric)}</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-label">Occasion</span>
+                    <span>${escapeHTML(p.occasion)}</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-label">Wash &amp; Care</span>
+                    <span>${escapeHTML(p.care)}</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-label">Delivery</span>
+                    <span>Free pan-India shipping above ₹2,999 · Dispatches in 24–48 hrs</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Complete Your Wardrobe</p>
+                <h2 class="section-title">You May Also Like</h2>
+              </div>
+              <a href="#shop" class="text-link">See all collections →</a>
+            </div>
+            <div class="products-grid">
+              ${related.map((item) => renderProductCard(item)).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 4: OFFERS & FESTIVE SALE (#offers)
+       ===================================================================== */
+    function renderOffers() {
+      const discounted = PRODUCTS.filter((p) => discountPercent(p) > 0);
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Limited Festive Savings</p>
+                <h1 class="section-title">Offers &amp; Festive Sale</h1>
+                <p class="section-subtitle">Save up to 24% on selected silk sarees, embroidered kurtis, and bridal lehengas — plus an extra 10% off at checkout.</p>
+              </div>
+            </div>
+
+            <div class="offer-banner">
+              <div>
+                <h2 style="font-size:28px; margin-bottom:6px;">Extra 10% Off With Code ABI10</h2>
+                <p style="font-size:15px; color:var(--text-secondary);">Copy this coupon and apply it in your Shopping Bag before ordering via WhatsApp.</p>
+              </div>
+              <div class="offer-code-chip">
+                <strong>ABI10</strong>
+                <button class="btn btn-primary btn-sm" data-action="copy-coupon" data-code="ABI10">Copy Code</button>
+              </div>
+            </div>
+
+            <div class="products-grid cols-3">
+              ${discounted.map((p) => renderProductCard(p)).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 5: WISHLIST (#wishlist)
+       ===================================================================== */
+    function renderWishlist() {
+      const savedItems = state.wishlist
+        .map((id) => PRODUCTS.find((p) => p.id === id))
+        .filter(Boolean);
+
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Saved Styles</p>
+                <h1 class="section-title">Your Wishlist</h1>
+                <p class="section-subtitle">${savedItems.length} item${savedItems.length === 1 ? '' : 's'} saved on this device.</p>
+              </div>
+              ${savedItems.length > 0 ? `<a href="#shop" class="text-link">Continue shopping →</a>` : ''}
+            </div>
+
+            ${savedItems.length > 0
+              ? `<div class="products-grid">${savedItems.map((p) => renderProductCard(p, { wishlistView: true })).join('')}</div>`
+              : `<div class="empty-state">
+                   <h3>Your wishlist is currently empty</h3>
+                   <p>Tap the heart icon on any saree, kurti, lehenga, or fusion piece to save favourites for later.</p>
+                   <a href="#shop" class="btn btn-primary">Explore Collections</a>
+                 </div>`
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 6: CART & CHECKOUT (#cart)
+       ===================================================================== */
+    function renderCart() {
+      if (state.cart.length === 0) {
+        return `
+          <section class="section-tight">
+            <div class="container">
+              <div class="section-head">
+                <div>
+                  <p class="section-kicker">Checkout</p>
+                  <h1 class="section-title">Shopping Bag</h1>
+                </div>
+              </div>
+              <div class="empty-state">
+                <h3>Your shopping bag is empty</h3>
+                <p>Browse our latest silk sarees, festive kurtis, and lehengas to build your WhatsApp order.</p>
+                <a href="#shop" class="btn btn-primary">Start Shopping</a>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      const totals = calcCartTotals();
+
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Checkout</p>
+                <h1 class="section-title">Shopping Bag &amp; WhatsApp Order</h1>
+                <p class="section-subtitle">Review your selected outfits, apply coupon ABI10, and send your order directly on WhatsApp.</p>
+              </div>
+            </div>
+
+            <div class="cart-layout">
+              <div class="panel">
+                ${state.cart.map((item, idx) => {
+                  const p = getProduct(item.id);
+                  return `
+                    <div class="cart-item">
+                      <a href="#product?id=${p.id}" class="cart-thumb img-frame">
+                        ${imgTag(p.img, p.name, p.crop)}
+                      </a>
+                      <div>
+                        <h3 style="font-size:18px; margin-bottom:2px;"><a href="#product?id=${p.id}">${escapeHTML(p.name)}</a></h3>
+                        <p style="font-size:13px; color:var(--text-muted);">${escapeHTML(p.category)} · Size: ${escapeHTML(item.size)} · ${formatINR(p.price)} each</p>
+                        <div class="qty-control">
+                          <button class="qty-btn" data-action="qty-dec" data-idx="${idx}" aria-label="Decrease quantity">−</button>
+                          <span class="qty-val">${item.qty}</span>
+                          <button class="qty-btn" data-action="qty-inc" data-idx="${idx}" aria-label="Increase quantity">+</button>
+                        </div>
+                        <br />
+                        <button class="remove-link" data-action="cart-remove" data-idx="${idx}">Remove item</button>
+                      </div>
+                      <div class="cart-item-price" style="text-align:right; font-variant-numeric:tabular-nums;">
+                        <strong style="font-size:16px;">${formatINR(p.price * item.qty)}</strong>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:20px;">
+                <div class="panel">
+                  <h2 style="font-size:21px; margin-bottom:14px;">Order Summary</h2>
+                  <form class="coupon-form" id="coupon-form">
+                    <input class="input" id="coupon-input" type="text" placeholder="Coupon code (try ABI10)" value="${escapeHTML(state.coupon)}" aria-label="Coupon code" />
+                    <button class="btn btn-outline btn-sm" type="submit">Apply</button>
+                  </form>
+                  <div class="coupon-msg ${state.coupon && totals.couponObj ? 'ok' : ''}" id="coupon-msg">
+                    ${state.coupon && totals.couponObj
+                      ? `Coupon ${escapeHTML(state.coupon)} applied (${totals.couponObj.percent}% off). <button type="button" class="remove-link" style="margin:0 0 0 6px;" data-action="clear-coupon">Remove</button>`
+                      : 'Have a festive code? Try ABI10 for 10% off.'}
+                  </div>
+
+                  <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>${formatINR(totals.subtotal)}</span>
+                  </div>
+                  ${totals.discount > 0 ? `
+                    <div class="summary-row" style="color:var(--teal-dark); font-weight:500;">
+                      <span>Discount (${escapeHTML(state.coupon)})</span>
+                      <span>−${formatINR(totals.discount)}</span>
+                    </div>
+                  ` : ''}
+                  <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>${totals.shipping === 0 ? 'Free' : formatINR(totals.shipping)}</span>
+                  </div>
+                  <div class="summary-total">
+                    <span>Total Payable</span>
+                    <span style="color:var(--magenta-dark);">${formatINR(totals.total)}</span>
+                  </div>
+                  ${totals.shipping > 0 ? `<p style="font-size:12px; color:var(--text-muted); margin-top:8px;">Add ${formatINR(STORE_CONFIG.freeShippingThreshold - (totals.subtotal - totals.discount))} more for free shipping.</p>` : ''}
+                </div>
+
+                <div class="panel">
+                  <h2 style="font-size:21px; margin-bottom:4px;">Delivery Details</h2>
+                  <p style="font-size:13px; color:var(--text-muted);">Enter your address to pre-fill your WhatsApp order message.</p>
+                  <form id="checkout-form" novalidate>
+                    <div class="form-grid">
+                      <div class="form-full">
+                        <label class="field-label" for="co-name">Full Name *</label>
+                        <input class="input" id="co-name" required placeholder="e.g., Divya Krishnan" value="${escapeHTML(state.checkoutDraft.name)}" />
+                        <div class="field-error" id="err-co-name"></div>
+                      </div>
+                      <div>
+                        <label class="field-label" for="co-phone">Mobile Number *</label>
+                        <input class="input" id="co-phone" type="tel" required placeholder="10-digit mobile" value="${escapeHTML(state.checkoutDraft.phone)}" />
+                        <div class="field-error" id="err-co-phone"></div>
+                      </div>
+                      <div>
+                        <label class="field-label" for="co-pin">Pincode *</label>
+                        <input class="input" id="co-pin" type="text" required placeholder="600017" maxlength="6" value="${escapeHTML(state.checkoutDraft.pin)}" />
+                        <div class="field-error" id="err-co-pin"></div>
+                      </div>
+                      <div class="form-full">
+                        <label class="field-label" for="co-city">City &amp; State *</label>
+                        <input class="input" id="co-city" required placeholder="Chennai, Tamil Nadu" value="${escapeHTML(state.checkoutDraft.city)}" />
+                        <div class="field-error" id="err-co-city"></div>
+                      </div>
+                      <div class="form-full">
+                        <label class="field-label" for="co-addr">Full Delivery Address *</label>
+                        <textarea class="textarea" id="co-addr" required placeholder="Door number, street name, landmark..." style="min-height:82px;">${escapeHTML(state.checkoutDraft.addr)}</textarea>
+                        <div class="field-error" id="err-co-addr"></div>
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-whatsapp" style="width:100%; margin-top:16px;">
+                      Order via WhatsApp (${formatINR(totals.total)})
+                    </button>
+                  </form>
+
+                  ${state.lastOrder ? `
+                    <div class="order-confirm-box">
+                      <h4>Order Draft Ready — ${escapeHTML(state.lastOrder.ref)}</h4>
+                      <p style="margin-bottom:10px;">Your pre-filled order message for <strong>${formatINR(state.lastOrder.total)}</strong> is ready to send to Abi Fashions on WhatsApp.</p>
+                      <a href="${state.lastOrder.url}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Open WhatsApp Message</a>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 7: LOOKBOOK / GALLERY (#lookbook)
+       ===================================================================== */
+    function renderLookbook() {
+      const cats = ['All', 'Sarees', 'Kurtis', 'Lehengas', 'Western Wear'];
+      const items = state.lookbookCat === 'All'
+        ? LOOKBOOK_ITEMS
+        : LOOKBOOK_ITEMS.filter((i) => i.category === state.lookbookCat);
+
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Editorial Journal</p>
+                <h1 class="section-title">Lookbook &amp; Gallery</h1>
+                <p class="section-subtitle">Click any photograph to zoom in, read fabric styling notes, and jump straight to the outfit.</p>
+              </div>
+              <div class="cat-tabs" role="tablist">
+                ${cats.map((c) => `
+                  <button class="cat-tab ${state.lookbookCat === c ? 'active' : ''}" data-action="lookbook-cat" data-cat="${escapeHTML(c)}">${escapeHTML(c)}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="masonry-grid">
+              ${items.map((item, idx) => `
+                <article class="lookbook-item ${item.shape}" data-action="open-lightbox" data-idx="${idx}">
+                  <div class="img-frame">
+                    ${imgTag(item.img, item.title, 'crop-top')}
+                  </div>
+                  <div class="lookbook-caption">
+                    <h3>${escapeHTML(item.title)}</h3>
+                    <span class="lookbook-tag">${escapeHTML(item.category)}</span>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 8: ABOUT US (#about)
+       ===================================================================== */
+    function renderAbout() {
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <div class="about-split">
+              <div>
+                <p class="section-kicker">Our Story</p>
+                <h1 class="section-title" style="margin-bottom:18px;">Celebrations Draped in Colour &amp; Craft</h1>
+                <p style="font-size:15px; color:var(--text-secondary); line-height:1.75; margin-bottom:16px;">
+                  Founded in Chennai with a love for woven silk and modern tailoring, Abi Fashions curates vibrant ethnic and Indo-western wardrobes for women who cherish heritage without sacrificing comfort.
+                </p>
+                <p style="font-size:15px; color:var(--text-secondary); line-height:1.75; margin-bottom:26px;">
+                  Our mission is simple: partner directly with thoughtful weaving clusters, keep every collection joyful and wearable, and give every shopper personal boutique guidance from colour selection to final fit.
+                </p>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                  <a href="#shop" class="btn btn-primary">Explore Collections</a>
+                  <a href="#contact" class="btn btn-outline">Visit Our Boutique</a>
+                </div>
+              </div>
+              <div class="about-media img-frame">
+                ${imgTag(IMAGES.hero, 'Abi Fashions festive silk saree story')}
+              </div>
+            </div>
+
+            <div class="features-3">
+              <article class="feature-card">
+                <div class="feature-num">01.</div>
+                <h3>Handpicked Fabrics</h3>
+                <p>Every Kanjivaram, Banarasi, Chanderi, and raw silk piece is checked in natural daylight for thread purity, weave balance, and vibrant dye finish.</p>
+              </article>
+              <article class="feature-card">
+                <div class="feature-num">02.</div>
+                <h3>Custom Fitting</h3>
+                <p>Send your measurements over WhatsApp for tailored blouse stitching, hemline adjustments, or Anarkali sleeve styling before dispatch.</p>
+              </article>
+              <article class="feature-card">
+                <div class="feature-num">03.</div>
+                <h3>Pan-India Delivery</h3>
+                <p>Safely folded in protective wraps with tracked shipping to 19,000+ pincodes across India — free on every order above ₹2,999.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 9: SIZE GUIDE & FAQS (#faq)
+       ===================================================================== */
+    function renderFAQ() {
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Fit &amp; Care</p>
+                <h1 class="section-title">Size Guide &amp; FAQs</h1>
+                <p class="section-subtitle">All garment measurements below are listed in inches. Sarees include a standard 6.3-metre drape with an unstitched blouse piece.</p>
+              </div>
+            </div>
+
+            <h2 style="font-size:24px; margin-bottom:14px;">Women's Apparel Size Chart (Inches)</h2>
+            <div class="table-scroll" style="margin-bottom:48px;">
+              <table class="size-table">
+                <thead>
+                  <tr>
+                    <th>Size</th>
+                    <th>Bust</th>
+                    <th>Waist</th>
+                    <th>Hip</th>
+                    <th>Shoulder</th>
+                    <th>Kurti Length</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${SIZE_CHART.map((r) => `
+                    <tr>
+                      <td><strong>${r.size}</strong></td>
+                      <td>${r.bust}</td>
+                      <td>${r.waist}</td>
+                      <td>${r.hip}</td>
+                      <td>${r.shoulder}</td>
+                      <td>${r.length}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <h2 style="font-size:24px; margin-bottom:16px;">Frequently Asked Questions</h2>
+            <div class="faq-list">
+              ${FAQS.map((f, i) => `
+                <div class="faq-item ${i === 0 ? 'open' : ''}">
+                  <button class="faq-trigger" data-action="toggle-faq" aria-expanded="${i === 0 ? 'true' : 'false'}">
+                    <span>${escapeHTML(f.q)}</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-panel">${escapeHTML(f.a)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 10: CONTACT (#contact)
+       ===================================================================== */
+    function renderContact() {
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Get in Touch</p>
+                <h1 class="section-title">Contact Abi Fashions</h1>
+                <p class="section-subtitle">Questions about styling, custom fitting, or bulk wedding orders? Send us a note or chat on WhatsApp.</p>
+              </div>
+            </div>
+
+            <div class="contact-split">
+              <div class="panel">
+                <h2 style="font-size:22px; margin-bottom:6px;">Send an Inquiry</h2>
+                <p style="font-size:13px; color:var(--text-muted); margin-bottom:18px;">Our boutique stylists reply within one business day.</p>
+                <form id="contact-form" novalidate>
+                  <div class="form-grid" style="margin-top:0;">
+                    <div>
+                      <label class="field-label" for="ct-name">Your Name *</label>
+                      <input class="input" id="ct-name" required placeholder="Full name" />
+                      <div class="field-error" id="err-ct-name"></div>
+                    </div>
+                    <div>
+                      <label class="field-label" for="ct-email">Email Address *</label>
+                      <input class="input" id="ct-email" type="email" required placeholder="you@example.com" />
+                      <div class="field-error" id="err-ct-email"></div>
+                    </div>
+                    <div>
+                      <label class="field-label" for="ct-phone">Phone / WhatsApp</label>
+                      <input class="input" id="ct-phone" type="tel" placeholder="+91 99999 99999" />
+                    </div>
+                    <div>
+                      <label class="field-label" for="ct-topic">Inquiry Type</label>
+                      <select class="select" id="ct-topic">
+                        <option>Product &amp; Sizing Question</option>
+                        <option>Custom Blouse / Fitting</option>
+                        <option>Wedding / Bulk Order</option>
+                        <option>Order Status or Exchange</option>
+                      </select>
+                    </div>
+                    <div class="form-full">
+                      <label class="field-label" for="ct-msg">Message *</label>
+                      <textarea class="textarea" id="ct-msg" required placeholder="Tell us which outfit or occasion you are shopping for..."></textarea>
+                      <div class="field-error" id="err-ct-msg"></div>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="margin-top:14px;">Send Message</button>
+                </form>
+
+                ${state.contactSent ? `
+                  <div class="order-confirm-box">
+                    <h4>Thank you for writing to Abi Fashions</h4>
+                    <p>Your inquiry has been received. For faster assistance, reach us directly on WhatsApp at ${escapeHTML(STORE_CONFIG.displayPhone)}.</p>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="panel contact-info-list">
+                <div class="contact-block">
+                  <h4>Boutique Address</h4>
+                  <p>${escapeHTML(STORE_CONFIG.address)}</p>
+                </div>
+                <div class="contact-block">
+                  <h4>Store Hours</h4>
+                  <p>${escapeHTML(STORE_CONFIG.hours)}</p>
+                </div>
+                <div class="contact-block">
+                  <h4>Phone &amp; WhatsApp</h4>
+                  <p><a href="${buildWhatsAppUrl('Hello Abi Fashions! I have a styling question.')}" target="_blank" rel="noopener noreferrer">${escapeHTML(STORE_CONFIG.displayPhone)} — Chat on WhatsApp</a></p>
+                </div>
+                <div class="contact-block">
+                  <h4>Instagram</h4>
+                  <p><a href="${escapeHTML(STORE_CONFIG.instagramUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(STORE_CONFIG.instagramHandle)}</a></p>
+                </div>
+                <a href="${buildWhatsAppUrl('Hello Abi Fashions! I would like to book a quick styling consultation.')}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%;">
+                  Chat on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =====================================================================
+       HASH ROUTER & VIEW MOUNTING
+       ===================================================================== */
+    function parseHash() {
+      const raw = (window.location.hash || '#home').slice(1);
+      const [routePart, queryPart] = raw.split('?');
+      const route = routePart || 'home';
+      const params = new URLSearchParams(queryPart || '');
+      return { route, params };
+    }
+
+    function setActiveNav(route) {
+      document.querySelectorAll('[data-nav]').forEach((el) => {
+        el.classList.toggle('active', el.getAttribute('data-nav') === route);
+      });
+    }
+
+    function renderRoute(options = { scrollTop: true }) {
+      const { route, params } = parseHash();
+      const main = document.getElementById('app-main');
+      setActiveNav(route === 'product' ? 'shop' : route);
+
+      let html = '';
+      switch (route) {
+        case 'home': html = renderHome(); break;
+        case 'shop': html = renderShop(); break;
+        case 'product': html = renderProductDetail(params.get('id') || 'abi-01'); break;
+        case 'offers': html = renderOffers(); break;
+        case 'wishlist': html = renderWishlist(); break;
+        case 'cart': html = renderCart(); break;
+        case 'lookbook': html = renderLookbook(); break;
+        case 'about': html = renderAbout(); break;
+        case 'faq': html = renderFAQ(); break;
+        case 'contact': html = renderContact(); break;
+        default: html = renderHome(); break;
+      }
+
+      main.innerHTML = `<div class="view-enter">${html}</div>`;
+      bindDynamicInputs(route);
+      closeMobileMenu();
+
+      if (options.scrollTop) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    }
+
+    function refreshShopResults() {
+      const gridWrap = document.getElementById('shop-results');
+      const countEl = document.getElementById('shop-count');
+      if (!gridWrap) return;
+      const filtered = getFilteredProducts();
+      if (countEl) countEl.textContent = `Showing ${filtered.length} of ${PRODUCTS.length} items`;
+      gridWrap.innerHTML = filtered.length > 0
+        ? `<div class="products-grid">${filtered.map((p) => renderProductCard(p)).join('')}</div>`
+        : `<div class="empty-state">
+             <h3>No matching outfits found</h3>
+             <p>Try clearing your search term or raising the maximum price range to explore more styles.</p>
+             <button class="btn btn-primary" data-action="reset-filters">Show All Products</button>
+           </div>`;
+    }
+
+    function bindDynamicInputs(route) {
+      if (route === 'shop') {
+        const search = document.getElementById('shop-search');
+        const price = document.getElementById('shop-price');
+        const sort = document.getElementById('shop-sort');
+
+        if (search) {
+          search.addEventListener('input', (e) => {
+            state.shop.search = e.target.value;
+            refreshShopResults();
+          });
+        }
+        if (price) {
+          price.addEventListener('input', (e) => {
+            state.shop.maxPrice = Number(e.target.value);
+            const label = price.previousElementSibling;
+            if (label) label.innerHTML = `Max Price: <strong>${formatINR(state.shop.maxPrice)}</strong>`;
+            refreshShopResults();
+          });
+        }
+        if (sort) {
+          sort.addEventListener('change', (e) => {
+            state.shop.sort = e.target.value;
+            refreshShopResults();
+          });
+        }
+      }
+
+      if (route === 'cart') {
+        const couponForm = document.getElementById('coupon-form');
+        if (couponForm) {
+          couponForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const code = (document.getElementById('coupon-input').value || '').trim().toUpperCase();
+            if (!code) return;
+            if (COUPONS[code]) {
+              state.coupon = code;
+              saveState();
+              showToast(`Coupon ${code} applied (${COUPONS[code].percent}% off).`, 'success');
+              renderRoute({ scrollTop: false });
+            } else {
+              const msg = document.getElementById('coupon-msg');
+              if (msg) {
+                msg.className = 'coupon-msg err';
+                msg.textContent = `"${code}" is not a valid coupon. Try ABI10.`;
+              }
+            }
+          });
+        }
+
+        const coForm = document.getElementById('checkout-form');
+        if (coForm) {
+          ['name', 'phone', 'pin', 'city', 'addr'].forEach((key) => {
+            const field = document.getElementById(`co-${key}`);
+            if (field) {
+              field.addEventListener('input', (e) => {
+                state.checkoutDraft[key] = e.target.value;
+              });
+            }
+          });
+          coForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('co-name').value.trim();
+            const phone = document.getElementById('co-phone').value.trim();
+            const pin = document.getElementById('co-pin').value.trim();
+            const city = document.getElementById('co-city').value.trim();
+            const addr = document.getElementById('co-addr').value.trim();
+
+            let ok = true;
+            const setErr = (id, msg) => {
+              document.getElementById(id).textContent = msg;
+              if (msg) ok = false;
+            };
+            setErr('err-co-name', name.length < 2 ? 'Please enter your full name.' : '');
+            setErr('err-co-phone', !/^[6-9]\d{9}$/.test(phone.replace(/\D/g, '').slice(-10)) ? 'Enter a valid 10-digit mobile number.' : '');
+            setErr('err-co-pin', !/^\d{6}$/.test(pin) ? 'Enter a 6-digit pincode.' : '');
+            setErr('err-co-city', city.length < 2 ? 'Enter your city & state.' : '');
+            setErr('err-co-addr', addr.length < 8 ? 'Enter your complete delivery address.' : '');
+
+            if (!ok) return;
+
+            const totals = calcCartTotals();
+            const ref = 'AF-' + String(Math.floor(1000 + Math.random() * 9000));
+            const itemLines = state.cart.map((item) => {
+              const p = getProduct(item.id);
+              return `- ${p.name} (Size: ${item.size}) x ${item.qty} = ${formatINR(p.price * item.qty)}`;
+            }).join('\n');
+
+            const message = [
+              `Hello Abi Fashions! New Order (${ref})`,
+              '',
+              'Items:',
+              itemLines,
+              '',
+              `Subtotal: ${formatINR(totals.subtotal)}`,
+              totals.discount > 0 ? `Discount (${state.coupon}): -${formatINR(totals.discount)}` : null,
+              `Shipping: ${totals.shipping === 0 ? 'Free' : formatINR(totals.shipping)}`,
+              `Total Payable: ${formatINR(totals.total)}`,
+              '',
+              'Delivery Details:',
+              `Name: ${name}`,
+              `Phone: ${phone}`,
+              `Address: ${addr}`,
+              `City: ${city} - ${pin}`
+            ].filter((line) => line !== null).join('\n');
+
+            const url = buildWhatsAppUrl(message);
+            state.lastOrder = { ref, total: totals.total, url };
+            showToast(`Order ${ref} ready! Opening WhatsApp.`, 'success');
+            renderRoute({ scrollTop: false });
+
+            // Trigger WhatsApp link safely via anchor element
+            const a = document.createElement('a');
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          });
+        }
+      }
+
+      if (route === 'contact') {
+        const ctForm = document.getElementById('contact-form');
+        if (ctForm) {
+          ctForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('ct-name').value.trim();
+            const email = document.getElementById('ct-email').value.trim();
+            const msg = document.getElementById('ct-msg').value.trim();
+
+            let ok = true;
+            const setErr = (id, text) => {
+              document.getElementById(id).textContent = text;
+              if (text) ok = false;
+            };
+            setErr('err-ct-name', name.length < 2 ? 'Please enter your name.' : '');
+            setErr('err-ct-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Please enter a valid email address.' : '');
+            setErr('err-ct-msg', msg.length < 8 ? 'Please add a short message (at least 8 characters).' : '');
+
+            if (!ok) return;
+            state.contactSent = true;
+            showToast('Inquiry sent! Our stylists will reply soon.', 'success');
+            renderRoute({ scrollTop: false });
+          });
+        }
+      }
+    }
+
+    /* =====================================================================
+       LIGHTBOX MODAL CONTROLS
+       ===================================================================== */
+    function openLightbox(list, index) {
+      state.lightboxList = list;
+      state.lightboxIndex = index;
+      updateLightboxView();
+      const box = document.getElementById('lightbox');
+      box.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightboxView() {
+      const item = state.lightboxList[state.lightboxIndex];
+      if (!item) return;
+      document.getElementById('lightbox-img').src = item.img;
+      document.getElementById('lightbox-img').alt = item.title;
+      document.getElementById('lightbox-cat').textContent = item.category;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-desc').textContent = item.note;
+      const shopBtn = document.getElementById('lightbox-shop-link');
+      shopBtn.href = `#product?id=${item.productId}`;
+      document.getElementById('lightbox-nav').style.display = state.lightboxList.length > 1 ? 'flex' : 'none';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* =====================================================================
+       MOBILE MENU CONTROLS
+       ===================================================================== */
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const toggle = document.getElementById('menu-toggle');
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      const drawer = document.getElementById('mobile-drawer');
+      const toggle = document.getElementById('menu-toggle');
+      const open = drawer.classList.toggle('open');
+      drawer.setAttribute('aria-hidden', String(!open));
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    document.getElementById('mobile-drawer').addEventListener('click', (e) => {
+      if (e.target.id === 'mobile-drawer' || e.target.closest('a')) {
+        closeMobileMenu();
+      }
+    });
+
+    /* =====================================================================
+       GLOBAL EVENT DELEGATION
+       ===================================================================== */
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-action]');
+      if (!el) return;
+      const action = el.getAttribute('data-action');
+      const id = el.getAttribute('data-id');
+
+      switch (action) {
+        case 'quick-add':
+          addToCart(id);
+          break;
+        case 'pdp-add':
+          addToCart(id, state.selectedSizes[id]);
+          break;
+        case 'toggle-wish':
+          toggleWishlist(id);
+          renderRoute({ scrollTop: false });
+          break;
+        case 'remove-wish':
+          state.wishlist = state.wishlist.filter((w) => w !== id);
+          saveState();
+          showToast('Removed item from wishlist.');
+          renderRoute({ scrollTop: false });
+          break;
+        case 'move-to-cart':
+          addToCart(id);
+          state.wishlist = state.wishlist.filter((w) => w !== id);
+          saveState();
+          renderRoute({ scrollTop: false });
+          break;
+        case 'copy-coupon':
+          copyText(el.getAttribute('data-code') || 'ABI10', 'Coupon ABI10 copied! Apply it in your bag.');
+          break;
+        case 'filter-cat':
+          state.shop.category = el.getAttribute('data-cat') || 'All';
+          state.shop.search = '';
+          break;
+        case 'shop-cat':
+          state.shop.category = el.getAttribute('data-cat') || 'All';
+          renderRoute({ scrollTop: false });
+          break;
+        case 'reset-filters':
+          state.shop = { search: '', category: 'All', maxPrice: 15000, sort: 'newest' };
+          renderRoute({ scrollTop: false });
+          break;
+        case 'pick-size':
+          state.selectedSizes[id] = el.getAttribute('data-size');
+          renderRoute({ scrollTop: false });
+          break;
+        case 'pdp-thumb': {
+          const crop = el.getAttribute('data-crop');
+          const mainImg = document.querySelector('#pdp-main-trigger img');
+          if (mainImg && crop) mainImg.className = crop;
+          document.querySelectorAll('.pdp-thumb').forEach((t) => t.classList.remove('active'));
+          el.classList.add('active');
+          break;
+        }
+        case 'zoom-pdp': {
+          const p = getProduct(id);
+          openLightbox([{ img: p.img, category: p.category, title: p.name, note: p.description, productId: p.id }], 0);
+          break;
+        }
+        case 'qty-inc': {
+          const idx = Number(el.getAttribute('data-idx'));
+          if (state.cart[idx]) {
+            state.cart[idx].qty += 1;
+            saveState();
+            renderRoute({ scrollTop: false });
+          }
+          break;
+        }
+        case 'qty-dec': {
+          const idx = Number(el.getAttribute('data-idx'));
+          if (state.cart[idx]) {
+            if (state.cart[idx].qty > 1) state.cart[idx].qty -= 1;
+            else state.cart.splice(idx, 1);
+            saveState();
+            renderRoute({ scrollTop: false });
+          }
+          break;
+        }
+        case 'cart-remove': {
+          const idx = Number(el.getAttribute('data-idx'));
+          state.cart.splice(idx, 1);
+          saveState();
+          showToast('Item removed from bag.');
+          renderRoute({ scrollTop: false });
+          break;
+        }
+        case 'clear-coupon':
+          state.coupon = '';
+          saveState();
+          showToast('Coupon removed.');
+          renderRoute({ scrollTop: false });
+          break;
+        case 'lookbook-cat':
+          state.lookbookCat = el.getAttribute('data-cat') || 'All';
+          renderRoute({ scrollTop: false });
+          break;
+        case 'open-lightbox': {
+          const idx = Number(el.getAttribute('data-idx'));
+          const items = state.lookbookCat === 'All'
+            ? LOOKBOOK_ITEMS
+            : LOOKBOOK_ITEMS.filter((i) => i.category === state.lookbookCat);
+          openLightbox(items, idx);
+          break;
+        }
+        case 'toggle-faq': {
+          const item = el.closest('.faq-item');
+          if (!item) return;
+          const isOpen = item.classList.toggle('open');
+          el.setAttribute('aria-expanded', String(isOpen));
+          break;
+        }
+      }
+    });
+
+    // Lightbox Controls
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-shop-link').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    });
+    document.getElementById('lightbox-prev').addEventListener('click', () => {
+      state.lightboxIndex = (state.lightboxIndex - 1 + state.lightboxList.length) % state.lightboxList.length;
+      updateLightboxView();
+    });
+    document.getElementById('lightbox-next').addEventListener('click', () => {
+      state.lightboxIndex = (state.lightboxIndex + 1) % state.lightboxList.length;
+      updateLightboxView();
+    });
+    document.addEventListener('keydown', (e) => {
+      const box = document.getElementById('lightbox');
+      if (!box.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft' && state.lightboxList.length > 1) {
+        state.lightboxIndex = (state.lightboxIndex - 1 + state.lightboxList.length) % state.lightboxList.length;
+        updateLightboxView();
+      }
+      if (e.key === 'ArrowRight' && state.lightboxList.length > 1) {
+        state.lightboxIndex = (state.lightboxIndex + 1) % state.lightboxList.length;
+        updateLightboxView();
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('hashchange', () => renderRoute({ scrollTop: true }));
+    updateHeaderBadges();
+    renderRoute({ scrollTop: false });
+  </script>
+</body>
+</html>
